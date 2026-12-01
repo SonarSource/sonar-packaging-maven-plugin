@@ -14,14 +14,18 @@ if (!zipFile.isFile()) {
 
 ZipFile zip = new ZipFile(zipFile);
 try {
-  if (zip.getEntry("plugin/test-plugin-1.0.jar") == null) {
-    throw new FileNotFoundException("Zip does not contain plugin/test-plugin-1.0.jar");
+  // The JAR is named after the "zip" module's finalName, not the "plugin" module's JAR file name.
+  if (zip.getEntry("plugin/test-zip-1.0.jar") == null) {
+    throw new FileNotFoundException("Zip does not contain plugin/test-zip-1.0.jar");
+  }
+  if (zip.getEntry("plugin/test-plugin-1.0.jar") != null) {
+    throw new IllegalStateException("Zip should not contain plugin/test-plugin-1.0.jar");
   }
   if (zip.getEntry("resources/static/models/sample.txt") == null) {
     throw new FileNotFoundException("Zip does not contain resources/static/models/sample.txt");
   }
 
-  InputStream jarEntryStream = zip.getInputStream(zip.getEntry("plugin/test-plugin-1.0.jar"));
+  InputStream jarEntryStream = zip.getInputStream(zip.getEntry("plugin/test-zip-1.0.jar"));
   try {
     JarInputStream innerJar = new JarInputStream(jarEntryStream);
     try {

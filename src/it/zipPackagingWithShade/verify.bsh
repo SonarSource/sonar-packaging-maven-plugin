@@ -29,9 +29,9 @@ if (!"maven-shade-plugin".equals(shadedBy)) {
 File extractedJar = new File(basedir, "zip/target/extracted-plugin.jar");
 ZipFile zip = new ZipFile(zipFile);
 try {
-  ZipEntry entry = zip.getEntry("plugin/test-plugin-1.0.jar");
+  ZipEntry entry = zip.getEntry("plugin/test-zip-1.0.jar");
   if (entry == null) {
-    throw new FileNotFoundException("Zip does not contain plugin/test-plugin-1.0.jar");
+    throw new FileNotFoundException("Zip does not contain plugin/test-zip-1.0.jar");
   }
   InputStream in = zip.getInputStream(entry);
   try {
@@ -79,7 +79,7 @@ try {
 }
 
 if (!MessageDigest.isEqual(jarDigest.digest(), extractedDigest.digest())) {
-  throw new IllegalStateException("The JAR embedded in the ZIP (plugin/test-plugin-1.0.jar) is not byte-identical "
+  throw new IllegalStateException("The JAR embedded in the ZIP (plugin/test-zip-1.0.jar) is not byte-identical "
     + "to the final on-disk shaded JAR (plugin/target/test-plugin-1.0.jar).");
 }
 

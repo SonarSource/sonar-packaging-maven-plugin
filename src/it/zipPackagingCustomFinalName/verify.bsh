@@ -1,0 +1,33 @@
+import java.io.*;
+import java.util.zip.*;
+
+File jarFile = new File(basedir, "plugin/target/test-plugin-1.0.jar");
+if (!jarFile.isFile()) {
+  throw new FileNotFoundException("Could not find generated JAR: " + jarFile);
+}
+
+File zipFile = new File(basedir, "zip/target/my-analyzer-1.0.zip");
+if (!zipFile.isFile()) {
+  throw new FileNotFoundException("Could not find generated ZIP: " + zipFile);
+}
+
+// The JAR entry is named after the "zip" module's finalName, so both share the same base name.
+ZipFile zip = new ZipFile(zipFile);
+try {
+  if (zip.getEntry("plugin/my-analyzer-1.0.jar") == null) {
+    throw new FileNotFoundException("Zip does not contain plugin/my-analyzer-1.0.jar");
+  }
+  int pluginEntries = 0;
+  java.util.Enumeration entries = zip.entries();
+  while (entries.hasMoreElements()) {
+    ZipEntry entry = (ZipEntry) entries.nextElement();
+    if (entry.getName().startsWith("plugin/") && !entry.isDirectory()) {
+      pluginEntries++;
+    }
+  }
+  if (pluginEntries != 1) {
+    throw new IllegalStateException("Expected exactly one file under plugin/ in the zip, got: " + pluginEntries);
+  }
+} finally {
+  zip.close();
+}
