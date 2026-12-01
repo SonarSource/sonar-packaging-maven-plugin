@@ -43,7 +43,8 @@ import static java.lang.String.format;
  * ├── resources/   (this module's own processed Maven resources, any layout the author chooses; a warning is
  * │                 logged if the same content is also found in the plugin JAR)
  * └── plugin/
- *     └── my-plugin-1.0.jar   (the JAR found at this point in the build, manifest unchanged)
+ *     └── my-plugin-1.0.jar   (the plugin module's JAR, content and manifest unchanged, but always named after
+ *                              this ZIP module's finalName, see below)
  * </pre>
  * This goal runs in its own, dedicated module &mdash; separate from the one that builds the plugin JAR &mdash;
  * whose only job is building this ZIP. That module must declare exactly one dependency of type
@@ -52,6 +53,13 @@ import static java.lang.String.format;
  * including any {@code package}-phase plugin that rewrites the JAR in place there, e.g.
  * {@code maven-shade-plugin} &mdash; is completely finished. Maven's reactor guarantees that happens before
  * this module even starts, so there is no phase- or execution-ordering concern to manage here at all.
+ * <p>
+ * Whatever the plugin module's JAR file is called, it is stored in the ZIP as {@code plugin/<finalName>.jar},
+ * where {@code finalName} is this ZIP module's own {@code project.build.finalName} (by default
+ * {@code <artifactId>-<version>}), without any {@code classifier}. So the JAR and the ZIP always share the same
+ * base name, e.g. {@code my-plugin-1.0.zip} contains {@code plugin/my-plugin-1.0.jar}, which lets consumers of the
+ * ZIP (e.g. the release pipeline publishing it to binaries.sonarsource.com) locate the plugin JAR without
+ * having to know how the plugin module names it.
  * <p>
  * With {@code <packaging>sonar-plugin-zip</packaging>} on that dedicated module, this goal runs implicitly in
  * the {@code package} phase, with no {@code <execution>} needed: the built ZIP becomes the module's primary
@@ -166,7 +174,7 @@ public class ZipPackagingMojo extends AbstractSonarMojo {
     File zipFile = getZipFile(getOutputDirectory(), getFinalName(), getClassifier());
     zipArchiver.setDestFile(zipFile);
     try {
-      zipArchiver.addFile(jarFile, ZIP_PLUGIN_ENTRY_PREFIX + jarFile.getName());
+      zipArchiver.addFile(jarFile, ZIP_PLUGIN_ENTRY_PREFIX + getFinalName() + ".jar");
       if (resourcesDirectory.isDirectory()) {
         zipArchiver.addDirectory(resourcesDirectory, ZIP_RESOURCES_ENTRY_PREFIX, DEFAULT_INCLUDES, DEFAULT_EXCLUDES);
       } else {

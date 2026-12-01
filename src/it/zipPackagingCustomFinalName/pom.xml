@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
+  <artifactId>test</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+
+  <name>Zip Packaging Custom Final Name</name>
+  <description>Zip Packaging Custom Final Name</description>
+
+  <!--
+    Same as "zipPackaging", but the "zip" module customizes its finalName: the JAR inside the ZIP must be named
+    after that finalName, not after the "plugin" module's JAR file.
+  -->
+  <modules>
+    <module>plugin</module>
+    <module>zip</module>
+  </modules>
+
+  <properties>
+    <sonar-packaging-maven-plugin.version>@project.version@</sonar-packaging-maven-plugin.version>
+    <sonar.pluginApi.version>@sonar.pluginApi.version@</sonar.pluginApi.version>
+  </properties>
+</project>
