@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+      - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
         with:
           version: 2026.10.13
       - uses: SonarSource/ci-github-actions/build-maven@1a7cb95099f6312741cec15c591e1932146ee4e5 # v2 (2.4.0)
@@ -57,7 +57,7 @@ jobs:
     name: Promote
     steps:
       - *checkout
-      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+      - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
         with:
           cache_save: false
           version: 2026.10.13
