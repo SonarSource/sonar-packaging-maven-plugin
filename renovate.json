@@ -3,6 +3,13 @@
   "extends": [
     "local>SonarSource/renovate-config"
   ],
+  "packageRules": [
+    {
+      "matchManagers": ["maven"],
+      "groupName": null,
+      "groupSlug": null
+    }
+  ],
   "ignoreDeps": [
     "net.sourceforge.saxon:saxon",
     "org.sonarsource.sonar-packaging-maven-plugin:sonar-testing-harness"
