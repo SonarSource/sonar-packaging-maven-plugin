@@ -8,11 +8,6 @@
       "matchManagers": ["maven"],
       "groupName": null,
       "groupSlug": null
-    },
-    {
-      "matchManagers": ["maven"],
-      "matchPackageNames": ["org.apache.maven:maven-core", "org.apache.maven:maven-plugin-api"],
-      "groupName": "Maven core and plugin API"
     }
   ],
   "ignoreDeps": [
