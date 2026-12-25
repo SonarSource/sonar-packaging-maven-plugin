@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
       - uses: SonarSource/mise-action-wrapper@e956145fd7f0f6b8963b36f0c0946f2cbe066f5f # 2.3.0
         with:
-          version: 2026.10.13
+          version: 2026.12.14
           persist_github_token: false
       - uses: SonarSource/ci-github-actions/build-maven@1a7cb95099f6312741cec15c591e1932146ee4e5 # v2 (2.4.0)
         with:
@@ -60,7 +60,7 @@ jobs:
       - *checkout
       - uses: SonarSource/mise-action-wrapper@e956145fd7f0f6b8963b36f0c0946f2cbe066f5f # 2.3.0
         with:
-          version: 2026.10.13
+          version: 2026.12.14
           install_args: java
           persist_github_token: false
       - uses: SonarSource/ci-github-actions/get-build-number@1a7cb95099f6312741cec15c591e1932146ee4e5 # v2 (2.4.0)
