@@ -18,9 +18,7 @@ try {
     throw new FileNotFoundException("Zip does not contain plugin/my-analyzer-1.0.jar");
   }
   int pluginEntries = 0;
-  java.util.Enumeration entries = zip.entries();
-  while (entries.hasMoreElements()) {
-    ZipEntry entry = (ZipEntry) entries.nextElement();
+  for (ZipEntry entry : java.util.Collections.list(zip.entries())) {
     if (entry.getName().startsWith("plugin/") && !entry.isDirectory()) {
       pluginEntries++;
     }

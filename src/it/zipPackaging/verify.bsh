@@ -25,7 +25,7 @@ try {
     throw new FileNotFoundException("Zip does not contain resources/static/models/sample.txt");
   }
 
-  InputStream jarEntryStream = zip.getInputStream(zip.getEntry("plugin/test-zip-1.0.jar"));
+  InputStream jarEntryStream = new BufferedInputStream(zip.getInputStream(zip.getEntry("plugin/test-zip-1.0.jar")));
   try {
     JarInputStream innerJar = new JarInputStream(jarEntryStream);
     try {

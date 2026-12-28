@@ -33,7 +33,7 @@ try {
   if (entry == null) {
     throw new FileNotFoundException("Zip does not contain plugin/test-zip-1.0.jar");
   }
-  InputStream in = zip.getInputStream(entry);
+  InputStream in = new BufferedInputStream(zip.getInputStream(entry));
   try {
     FileOutputStream out = new FileOutputStream(extractedJar);
     try {
