@@ -1,5 +1,5 @@
 import java.io.*;
-import java.util.zip.*;
+import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
 File file = new File( basedir, "target/test-1.0.jar" );
@@ -8,17 +8,14 @@ if ( !file.isFile() )
     throw new FileNotFoundException( "Could not find generated JAR: " + file );
 }
 
-ZipFile zipFile = new ZipFile(file);
-InputStream input = null;
+JarFile jar = new JarFile(file);
 try {
-  input = zipFile.getInputStream(zipFile.getEntry("META-INF/MANIFEST.MF"));
-  Manifest manifest = new Manifest(input);
+  Manifest manifest = jar.getManifest();
   String sonarVersion = manifest.getMainAttributes().getValue("Sonar-Version");
 
   if (!sonarVersion.equals("9.6.0.104")) {
     throw new Exception("Sonar plugin api version is not correct: " + sonarVersion);
   }
 } finally {
-  zipFile.close();
-  input.close();
+  jar.close();
 }

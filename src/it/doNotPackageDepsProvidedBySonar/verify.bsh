@@ -8,9 +8,7 @@ if (!file.isFile()) {
 
 ZipFile zipFile = new ZipFile(file);
 try {
-  Enumeration entries = zipFile.entries();
-  while (entries.hasMoreElements()) {
-    ZipEntry entry = (ZipEntry) entries.nextElement();
+  for (ZipEntry entry : java.util.Collections.list(zipFile.entries())) {
     if (entry.getName().startsWith("META-INF/lib/commons-lang-")) {
       throw new IllegalStateException("The dependency commons-lang must not be copied in the plugin: " + entry.getName());
     }
